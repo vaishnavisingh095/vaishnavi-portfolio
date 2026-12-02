@@ -1,0 +1,547 @@
+export interface CaseStudyMetric {
+  value: string;
+  label: string;
+}
+
+export interface CaseStudySection {
+  num: string;
+  title: string;
+  body: string;
+  bullets?: string[];
+}
+
+export interface ProjectCaseStudy {
+  id: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  stack: string[];
+  sectionHeadline: string;
+  sectionEmphasis: string;
+  speechBubble: string;
+  summary: string;
+  liveUrl?: string;
+  githubUrl: string;
+  ctaLabel: string;
+  accentBg: string;
+  mockupType: 'lenden' | 'reachinbox' | 'forgeai' | 'litellm' | 'analytics';
+  metrics: CaseStudyMetric[];
+  meta: {
+    role: string;
+    timeline: string;
+    focus: string;
+  };
+  deepDive: CaseStudySection[];
+}
+
+export interface ExperienceItem {
+  num: string;
+  org: string;
+  role: string;
+  period: string;
+  location: string;
+  highlights: string[];
+  tags: string[];
+}
+
+export interface GalleryItem {
+  title: string;
+  tag: string;
+  description: string;
+  url: string;
+  repoUrl?: string;
+  isLive?: boolean;
+  accent: string;
+  codeSnippet: string;
+}
+
+export interface PolaroidItem {
+  caption: string;
+  badge: string;
+  subtitle: string;
+  tilt: string;
+  tapeTilt: string;
+  bgTint: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const PROFILE = {
+  name: 'Vaishnavi Singh',
+  eyebrow: 'Vaishnavi Singh · Backend, Data & Applied AI',
+  heroWords: ['trust.', 'act on.', 'scale with.'],
+  email: 'vaishnavisingh7989@gmail.com',
+  phone: '+91 9335953934',
+  github: 'https://github.com/vaishnavisingh095',
+  linkedin: 'https://www.linkedin.com/in/vaishnavisingh0/',
+  location: 'Chennai, India',
+  university: 'SRM Institute of Science and Technology',
+  degree: 'B.Tech in Computer Science & Engineering (Cyber Security)',
+  cgpa: '8.28 / 10',
+  gradYear: '2023 – 2027',
+};
+
+export const PROJECTS: ProjectCaseStudy[] = [
+  {
+    id: 'case-lenden',
+    index: '01',
+    title: 'Lenden — Voice-First AI Credit Ledger',
+    subtitle: 'Voice-first B2B credit ledger for MSMEs using Hindi/Hinglish speech parsing',
+    category: 'Applied AI · Full-Stack · TypeScript',
+    stack: ['React', 'Express', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Sarvam AI'],
+    sectionHeadline: 'Voice-first ledgers, verified to the',
+    sectionEmphasis: 'invariant.',
+    speechBubble:
+      "MSMEs shouldn't have to type invoices. Speak in Hindi or Hinglish — Lenden parses every intent.",
+    summary:
+      'Architected a voice-first credit ledger for MSMEs to track informal B2B credit without manual typing, using Sarvam AI speech models to transcribe and extract complex multi-intent Hindi/Hinglish audio clips.',
+    liveUrl: 'https://lenden-omega.vercel.app/',
+    githubUrl: 'https://github.com/vaishnavisingh095/lenden',
+    ctaLabel: 'Read case study',
+    accentBg: '#233B54',
+    mockupType: 'lenden',
+    metrics: [
+      { value: '89', label: 'Automated Vitest unit & integration tests' },
+      { value: 'Multi-Intent', label: 'Hindi / Hinglish speech-to-ledger parsing' },
+      { value: 'FIFO', label: 'Automated payment matching across invoices' },
+      { value: 'Idempotent', label: 'Safe retries & global error boundaries' },
+    ],
+    meta: {
+      role: 'Creator & Full-Stack Architect',
+      timeline: 'Featured Project · Live on Vercel',
+      focus: 'Voice AI · Ledger Invariants · PostgreSQL',
+    },
+    deepDive: [
+      {
+        num: '01',
+        title: 'The Problem',
+        body: 'Small and medium B2B merchants in India manage informal credit across dozens of buyers daily, often relying on paper notebooks because manual ERP data entry is slow and error-prone.',
+      },
+      {
+        num: '02',
+        title: 'Multi-Intent Voice Parsing Pipeline',
+        body: 'Integrated Sarvam AI speech models to transcribe Hindi and Hinglish audio clips and route them through a strict JSON schema extraction pipeline.',
+        bullets: [
+          'Separates a single spoken clip into discrete transaction records: received payments, new credit debits, and promised repayment dates.',
+          'Enforces deterministic schema validation before any database mutation occurs.',
+        ],
+      },
+      {
+        num: '03',
+        title: 'Financial Invariants & Verification',
+        body: 'Implemented FIFO payment matching, idempotency keys to prevent duplicate ledger entries on network retries, and global error boundaries.',
+        bullets: [
+          'Verified ledger invariants with 89 automated Vitest unit and integration tests.',
+          'Type-safe PostgreSQL persistence powered by Drizzle ORM.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'case-reachinbox',
+    index: '02',
+    title: 'ReachInbox — Distributed Email Scheduling Engine',
+    subtitle: 'Asynchronous job scheduling and rate-limited outreach dispatch platform',
+    category: 'Distributed Systems · Queues · Backend',
+    stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'BullMQ'],
+    sectionHeadline: 'Queued, retried, and delivered at',
+    sectionEmphasis: 'scale.',
+    speechBubble:
+      '1,000+ recipients, zero SMTP throttling. BullMQ + Redis handle retries and rate limits cleanly.',
+    summary:
+      'Engineered an asynchronous job scheduling and email dispatch platform capable of executing delayed multi-stage outreach campaigns with resilient background workers.',
+    githubUrl: 'https://github.com/vaishnavisingh095/reachinbox-email-scheduler',
+    ctaLabel: 'Read case study',
+    accentBg: '#1D334A',
+    mockupType: 'reachinbox',
+    metrics: [
+      { value: '1,000+', label: 'Bulk recipients processed without throttling' },
+      { value: 'BullMQ', label: 'Redis-backed delayed job orchestration' },
+      { value: 'Exp. Backoff', label: 'Automated transient failure recovery' },
+      { value: 'Audit Logs', label: 'Worker telemetry & failure tracking' },
+    ],
+    meta: {
+      role: 'Backend Systems Engineer',
+      timeline: 'Featured Project · TypeScript',
+      focus: 'Message Queues · Rate Limiting · REST APIs',
+    },
+    deepDive: [
+      {
+        num: '01',
+        title: 'Architecture Overview',
+        body: 'Designed a decoupled producer–consumer architecture where REST APIs enqueue campaign stages into Redis-backed BullMQ queues, isolating HTTP latency from SMTP delivery.',
+      },
+      {
+        num: '02',
+        title: 'Resilience & Rate Limiting',
+        body: 'Configured sliding-window rate limiters and exponential backoff retries to prevent SMTP provider throttling during 1,000+ recipient bursts.',
+        bullets: [
+          'Delayed multi-stage follow-ups scheduled deterministically in BullMQ.',
+          'Dead-letter inspection and failure audit logging stored in PostgreSQL.',
+        ],
+      },
+      {
+        num: '03',
+        title: 'Telemetry & REST APIs',
+        body: 'Built RESTful endpoints for campaign creation, per-recipient scheduling state, live worker telemetry, and delivery diagnostics.',
+      },
+    ],
+  },
+  {
+    id: 'case-forgeai',
+    index: '03',
+    title: 'ForgeAI — Autonomous Multi-Agent Factory',
+    subtitle: 'Automated agent synthesis, evaluation, and critic–optimizer prompt refinement',
+    category: 'Applied AI · Evaluation · Python',
+    stack: ['Python', 'Streamlit', 'LiteLLM', 'Evaluation Frameworks'],
+    sectionHeadline: 'From raw docs to verified AI',
+    sectionEmphasis: 'agents.',
+    speechBubble:
+      'Give it unstructured domain docs — ForgeAI compiles, evaluates, and refines declarative agents.',
+    summary:
+      'Developed an automated agent synthesis platform that parses unstructured domain documents and compiles verified declarative agent definitions with schema-enforced output contracts.',
+    liveUrl: 'https://forgeai-b9tw868nacubth8dcd68dy.streamlit.app/',
+    githubUrl: 'https://github.com/vaishnavisingh095/forgeai',
+    ctaLabel: 'Read case study',
+    accentBg: '#273E56',
+    mockupType: 'forgeai',
+    metrics: [
+      { value: '20+', label: 'Automated evaluation test cases per agent' },
+      { value: 'LLM Judge', label: 'Bias-defended scoring rubric' },
+      { value: 'Critic Loop', label: 'Targeted prompt refinement cycle' },
+      { value: 'Live', label: 'Deployed on Streamlit Cloud' },
+    ],
+    meta: {
+      role: 'AI Systems Builder',
+      timeline: 'Featured Project · Live on Streamlit',
+      focus: 'Agent Synthesis · Eval Loops · Observability',
+    },
+    deepDive: [
+      {
+        num: '01',
+        title: 'Declarative Agent Compilation',
+        body: 'Parses unstructured domain briefs and documentation into structured, declarative agent specifications with schema-enforced output contracts.',
+      },
+      {
+        num: '02',
+        title: 'Automated 20+ Case Evaluation Loop',
+        body: 'Every synthesized agent is benchmarked against a 20+ test case suite scored by a bias-defended LLM judge.',
+        bullets: [
+          'Targeted critic–optimizer loop iteratively refines prompts where rubric scores dip.',
+          'Multi-provider LLM routing powered by LiteLLM.',
+        ],
+      },
+      {
+        num: '03',
+        title: 'Observability & Deployment',
+        body: 'Shipped live on Streamlit Cloud with runtime observability guards to inspect token usage, pass rates, and schema compliance.',
+      },
+    ],
+  },
+  {
+    id: 'case-litellm',
+    index: '04',
+    title: 'LiteLLM (BerriAI/litellm) — PR #54948',
+    subtitle: 'Resolving A2A v1.0 protocol spec drift in a 20k+ star enterprise AI gateway',
+    category: 'Open Source · Protocol Engineering · Python',
+    stack: ['Python', 'Pydantic', 'Protobuf', 'Pytest', 'CI/CD'],
+    sectionHeadline: 'Production open source, at 20k+',
+    sectionEmphasis: 'stars.',
+    speechBubble:
+      'Enterprise AI gateway proxying 100+ LLMs. Fixed A2A v1.0 spec drift with zero breaking changes.',
+    summary:
+      'Contributed to an enterprise AI gateway proxying 100+ LLMs used by thousands of production microservices. Authored PR #54948 resolving Agent-to-Agent (A2A) v1.0 protocol specification drift.',
+    liveUrl: 'https://github.com/BerriAI/litellm/pull/54948',
+    githubUrl: 'https://github.com/vaishnavisingh095/litellm',
+    ctaLabel: 'Explore PR #54948',
+    accentBg: '#192F45',
+    mockupType: 'litellm',
+    metrics: [
+      { value: 'PR #54948', label: 'Authored in BerriAI/litellm' },
+      { value: '20k+ ★', label: 'Enterprise AI gateway repository' },
+      { value: 'v1.0 ↔ v0.3', label: 'Bidirectional schema compatibility' },
+      { value: 'Multi-OS CI', label: 'Full regression suite passing' },
+    ],
+    meta: {
+      role: 'Open Source Contributor',
+      timeline: 'BerriAI / litellm',
+      focus: 'A2A Protocol · Pydantic · Regression Testing',
+    },
+    deepDive: [
+      {
+        num: '01',
+        title: 'Protocol Specification Drift',
+        body: 'Identified and resolved Agent-to-Agent (A2A) v1.0 specification drift around httpAuthSecurityScheme that risked breaking downstream agent interoperability.',
+      },
+      {
+        num: '02',
+        title: 'Strict Schema Normalization',
+        body: 'Implemented strict Pydantic/Protobuf schema normalization for httpAuthSecurityScheme while preserving full backward compatibility with A2A v0.3 payloads.',
+      },
+      {
+        num: '03',
+        title: 'Bidirectional Regression Suite',
+        body: 'Authored comprehensive Pytest regression suites validating bidirectional v0.3 ↔ v1.0 conversions, passing all multi-platform CI/CD pipelines.',
+      },
+    ],
+  },
+  {
+    id: 'case-analytics',
+    index: '05',
+    title: 'Data & Product Analytics Suite',
+    subtitle: 'Customer churn prediction, Retail Power BI intelligence, and product KPI case studies',
+    category: 'Data Analytics · Business Intelligence · ML',
+    stack: ['Python', 'Pandas', 'SQL', 'Power BI', 'Scikit-Learn', 'RFM'],
+    sectionHeadline: 'Raw data turned into decisions teams',
+    sectionEmphasis: 'act on.',
+    speechBubble:
+      'I love uncovering the story behind the numbers — from RFM churn models and Power BI dashboards to product funnel SQL.',
+    summary:
+      'End-to-end data & product analytics portfolio spanning RFM customer churn prediction, regional retail profitability in Power BI, and hypothesis-driven product analytics case studies.',
+    liveUrl: 'https://github.com/vaishnavisingh095/Product-Analytics-Case-Studies',
+    githubUrl: 'https://github.com/vaishnavisingh095/Customer-Intelligence-Churn-Analytics',
+    ctaLabel: 'Explore analytics',
+    accentBg: '#1F364D',
+    mockupType: 'analytics',
+    metrics: [
+      { value: '5★ SQL', label: 'HackerRank SQL problem solving' },
+      { value: 'RFM + ML', label: 'Customer churn & retention modeling' },
+      { value: 'Power BI', label: 'Interactive retail profitability dashboards' },
+      { value: 'KPIs', label: 'Funnel, cohort & hypothesis testing' },
+    ],
+    meta: {
+      role: 'Data & Product Analyst',
+      timeline: '3 End-to-End Analytics Repositories',
+      focus: 'SQL · Power BI · Churn ML · Product Metrics',
+    },
+    deepDive: [
+      {
+        num: '01',
+        title: 'Customer Intelligence & Churn Analytics',
+        body: 'Built an end-to-end customer analytics pipeline using RFM segmentation and machine learning classifiers to predict churn and surface actionable retention strategies.',
+      },
+      {
+        num: '02',
+        title: 'Retail Business Intelligence Dashboard',
+        body: 'Combined Python (Pandas) data cleaning and exploratory analysis with Power BI dashboards to track regional sales, margin drivers, and customer purchasing behavior.',
+      },
+      {
+        num: '03',
+        title: 'Product Analytics Case Studies',
+        body: 'Solved real-world product and business problems using KPI trees, cohort segmentation, funnel diagnostics, and structured hypothesis testing.',
+      },
+    ],
+  },
+];
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    num: '01',
+    org: 'Spazor Private Limited',
+    role: 'Founding Business Development Intern',
+    period: 'Jul 2026 – Present',
+    location: 'Chennai, India',
+    highlights: [
+      'Conduct market and technical research on AI infrastructure platforms to evaluate compute capabilities, developer workflows, and competitive market positioning.',
+      'Support business development initiatives through prospect research, ecosystem outreach, and client insight gathering.',
+    ],
+    tags: ['AI Infrastructure', 'Developer Workflows', 'Market Research'],
+  },
+  {
+    num: '02',
+    org: 'LiteLLM (BerriAI/litellm)',
+    role: 'Open Source Contributor · PR #54948',
+    period: '20k+ Stars',
+    location: 'Remote',
+    highlights: [
+      'Contributed to an enterprise AI gateway proxying 100+ LLMs used by thousands of production microservices.',
+      'Authored PR (#54948) resolving Agent-to-Agent (A2A) v1.0 protocol specification drift by implementing strict schema normalization for httpAuthSecurityScheme while preserving v0.3 backward compatibility.',
+      'Authored comprehensive regression test suites across bidirectional version conversions, passing multi-platform CI pipelines.',
+    ],
+    tags: ['Python', 'Pydantic', 'Protobuf', 'Pytest', 'CI/CD'],
+  },
+  {
+    num: '03',
+    org: 'Newton School Coding Club (NSCC), SRMIST',
+    role: 'Technical Team Member',
+    period: 'Oct 2024 – Jul 2025',
+    location: 'Chennai, India',
+    highlights: [
+      'Organized 5+ technical workshops and coding contests for 80+ student participants, fostering peer technical growth.',
+      'Mentored 15+ junior students in core programming fundamentals, data structures, and debugging practices.',
+    ],
+    tags: ['Leadership', 'Workshops', 'DSA Mentorship'],
+  },
+  {
+    num: '04',
+    org: 'SRM Institute of Science and Technology',
+    role: 'B.Tech CSE (Cyber Security) · CGPA 8.28/10',
+    period: '2023 – 2027',
+    location: 'Chennai, India',
+    highlights: [
+      'Core coursework in Data Structures & Algorithms, Distributed Systems, Asynchronous Processing, Databases, and API Security.',
+      'Solved 200+ LeetCode problems and earned a 5-Star SQL badge on HackerRank.',
+    ],
+    tags: ['CGPA 8.28/10', 'Cyber Security', 'Distributed Systems'],
+  },
+];
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    title: 'LogPulse SOC',
+    tag: 'Python · Isolation Forest · Streamlit',
+    description: 'Security log analysis & anomaly detection pipeline with live SOC dashboard.',
+    url: 'https://logpulse-soc.streamlit.app/',
+    repoUrl: 'https://github.com/vaishnavisingh095/logpulse-anomaly-detection-pipeline',
+    isLive: true,
+    accent: '#F275A6',
+    codeSnippet: 'IsolationForest(contamination=0.02).fit_predict(logs)',
+  },
+  {
+    title: 'Groww Market Watchlist',
+    tag: 'Python · Fintech · Vercel',
+    description: 'Fintech portfolio analytics & algorithmic investment tool for Groww hackathon.',
+    url: 'https://smart-market-watchlist-six.vercel.app',
+    repoUrl: 'https://github.com/vaishnavisingh095/groww-hack',
+    isLive: true,
+    accent: '#7DD3FC',
+    codeSnippet: 'sharpe_ratio = (returns.mean() - rf) / returns.std()',
+  },
+  {
+    title: 'SecureChat Web3',
+    tag: 'Solidity · Sepolia · IPFS',
+    description: 'Web3 emotional support platform with Ethereum wallet auth & IPFS posts.',
+    url: 'https://github.com/vaishnavisingh095/securechat',
+    accent: '#C4B5FD',
+    codeSnippet: 'contract SecurePosts { mapping(uint => string) ipfsCID; }',
+  },
+  {
+    title: 'Campus Skill Exchange',
+    tag: 'Next.js · TypeScript · Prisma',
+    description: 'Peer-to-peer campus skill and knowledge sharing marketplace.',
+    url: 'https://github.com/vaishnavisingh095/campus-skill-exchange',
+    accent: '#FDE68A',
+    codeSnippet: 'await prisma.skillSession.create({ data: { mentorId } })',
+  },
+  {
+    title: 'onAUC',
+    tag: 'JavaScript · Real-Time Bidding',
+    description: 'Online auction platform with live price updates and dispute escalation.',
+    url: 'https://github.com/vaishnavisingh095/onAUC',
+    accent: '#FCA5A5',
+    codeSnippet: 'io.to(auctionId).emit("bid:accepted", { amount })',
+  },
+  {
+    title: 'Ultrasonic FHSS + ML',
+    tag: 'Python · Signal Processing · ML',
+    description: 'Adaptive frequency hopping spread spectrum prototype for anti-jamming.',
+    url: 'https://github.com/vaishnavisingh095/ultrasonic-fhss-adaptive-ml',
+    accent: '#86EFAC',
+    codeSnippet: 'next_hop = classifier.predict(spectrum_features)',
+  },
+  {
+    title: 'Customer Churn ML',
+    tag: 'RFM · Scikit-Learn · Notebook',
+    description: 'RFM segmentation and ML churn prediction for retention strategy.',
+    url: 'https://github.com/vaishnavisingh095/Customer-Intelligence-Churn-Analytics',
+    accent: '#F9A8D4',
+    codeSnippet: 'rfm["Segment"] = rfm.apply(assign_tier, axis=1)',
+  },
+  {
+    title: 'Retail BI Dashboard',
+    tag: 'Python · Pandas · Power BI',
+    description: 'End-to-end retail profitability, regional, and customer analytics.',
+    url: 'https://github.com/vaishnavisingh095/Retail-Business-Intelligence-Dashboard',
+    accent: '#93C5FD',
+    codeSnippet: 'df.groupby("Region")["Profit"].agg(["sum", "mean"])',
+  },
+  {
+    title: 'Product Analytics Cases',
+    tag: 'KPIs · Hypothesis Testing · SQL',
+    description: 'Product & business analytics case studies solving real retention & funnel problems.',
+    url: 'https://github.com/vaishnavisingh095/Product-Analytics-Case-Studies',
+    accent: '#FDBA74',
+    codeSnippet: 'SELECT cohort, retention_d30 FROM funnel_metrics;',
+  },
+];
+
+export const POLAROIDS: PolaroidItem[] = [
+  {
+    caption: '8th Place (96.67) · MachineHack',
+    badge: '08 / LEADERBOARD',
+    subtitle: 'Great Indian FDE Hiring Hackathon 2026',
+    tilt: '-3deg',
+    tapeTilt: '-6deg',
+    bgTint: '#FBD9E6',
+  },
+  {
+    caption: 'Top 10 / 100+ · Genesis',
+    badge: 'FINALIST',
+    subtitle: 'Genesis Hackathon National Round',
+    tilt: '2.5deg',
+    tapeTilt: '5deg',
+    bgTint: '#DCE8F5',
+  },
+  {
+    caption: '200+ LeetCode · 5★ SQL',
+    badge: 'DSA & SQL',
+    subtitle: 'LeetCode & HackerRank Problem Solving',
+    tilt: '-2deg',
+    tapeTilt: '4deg',
+    bgTint: '#F4E5D8',
+  },
+  {
+    caption: 'Razorpay & Groww 72h',
+    badge: 'BUILDATHONS',
+    subtitle: 'National Engineering Challenges',
+    tilt: '3deg',
+    tapeTilt: '-5deg',
+    bgTint: '#E5E0F7',
+  },
+];
+
+export const FAQS: FaqItem[] = [
+  {
+    question: "What's your engineering & analytics focus?",
+    answer:
+      'I bridge backend engineering, applied AI, and data analytics — building distributed queues (BullMQ/Redis), type-safe APIs, and LLM agent pipelines alongside SQL, Power BI, RFM churn modeling, and product KPI analysis.',
+  },
+  {
+    question: 'What is your core tech stack?',
+    answer:
+      'Python, TypeScript, SQL (5★ HackerRank), Java, and C++; Node.js, Express, FastAPI, Next.js, React, PostgreSQL, Redis, BullMQ, Pandas, Scikit-Learn, Power BI, Docker, Vitest, and Pytest.',
+  },
+  {
+    question: 'When are you available for roles?',
+    answer:
+      "I'm currently pursuing my B.Tech in CSE (Cyber Security) at SRMIST (graduating 2027) and am open to Backend, Data Analyst / Product Analyst, and Applied AI internships or full-time opportunities.",
+  },
+  {
+    question: 'What kind of problems do you enjoy solving?',
+    answer:
+      '0→1 backend architectures, fault-tolerant async pipelines, turning messy datasets into clear business decisions with SQL/Power BI/ML, and verifiable LLM agent workflows.',
+  },
+];
+
+export const SKILL_GROUPS = [
+  {
+    label: 'Data & Analytics',
+    items: ['SQL (5★ HackerRank)', 'Python', 'Pandas', 'Power BI', 'Scikit-Learn', 'RFM Segmentation', 'KPI & Funnel Analysis'],
+  },
+  {
+    label: 'Languages & Backend',
+    items: ['TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'FastAPI', 'Next.js', 'React.js', 'Java', 'C++'],
+  },
+  {
+    label: 'Databases & Queues',
+    items: ['PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'BullMQ', 'Drizzle ORM', 'Prisma'],
+  },
+  {
+    label: 'Testing & DevTools',
+    items: ['Vitest', 'Pytest', 'Git', 'GitHub Actions', 'Docker', 'Linux/Bash', 'Zod', 'Pydantic'],
+  },
+];
