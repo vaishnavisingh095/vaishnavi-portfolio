@@ -33,10 +33,10 @@ function ProjectMockup({ project }: { project: ProjectCaseStudy }) {
       '✓ Multi-OS Pytest CI pipeline green',
     ],
     analytics: [
-      'SQL · Power BI · Python (Pandas & ML)',
-      '→ RFM segmentation & churn prediction',
-      '→ Retail BI profit & cohort diagnostics',
-      '✓ 5★ HackerRank SQL · KPI Case Studies',
+      'Razorpay Pricing Strategy · 213,958 txns',
+      '→ Kaplan-Meier (99.0% vs 88.3%) + DiD',
+      '→ 15 scenarios (₹68.12 Cr GTV) + CUPED RCT',
+      '✓ 1.00% new-merchant promo → +₹3.03 L',
     ],
   };
 
