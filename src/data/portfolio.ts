@@ -609,16 +609,20 @@ export const FAQS: FaqItem[] = [
 
 export const SKILL_GROUPS = [
   {
-    label: 'Data & Analytics',
-    items: ['SQL (5★ HackerRank)', 'Python', 'Pandas', 'Power BI', 'Scikit-Learn', 'RFM Segmentation', 'KPI & Funnel Analysis'],
+    label: 'Languages & Backend',
+    items: ['Python', 'TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'FastAPI', 'Next.js', 'React.js', 'Java', 'C++'],
   },
   {
-    label: 'Languages & Backend',
-    items: ['TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'FastAPI', 'Next.js', 'React.js', 'Java', 'C++'],
+    label: 'Applied AI & LLMs',
+    items: ['LiteLLM', 'LLM Evaluation', 'RAG & TF-IDF', 'Agent Workflows', 'Prompt Engineering', 'Streamlit'],
+  },
+  {
+    label: 'Data & Analytics',
+    items: ['SQL (5★ HackerRank)', 'Pandas', 'NumPy', 'Power BI', 'Scikit-Learn', 'RFM Segmentation', 'CUPED A/B Testing'],
   },
   {
     label: 'Databases & Queues',
-    items: ['PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'BullMQ', 'Drizzle ORM', 'Prisma'],
+    items: ['PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'BullMQ', 'Elasticsearch', 'Drizzle ORM', 'Prisma'],
   },
   {
     label: 'Testing & DevTools',
