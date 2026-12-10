@@ -35,6 +35,27 @@ export interface ProjectCaseStudy {
   deepDive: CaseStudySection[];
 }
 
+export interface CertificationItem {
+  name: string;
+  issuer: string;
+  date?: string;
+  credentialUrl: string;
+}
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    name: 'Oracle AI Database SQL Certified Associate',
+    issuer: 'Oracle',
+    date: 'Nov 2026',
+    credentialUrl: 'https://drive.google.com/file/d/1vF7xnwpZR-AtkU4mjqydw6iuqKMi_jx_/view?usp=sharing',
+  },
+  {
+    name: 'Cyber Security and Privacy',
+    issuer: 'NPTEL',
+    credentialUrl: 'https://drive.google.com/file/d/10asuGDARuB3eG-drTdL0NJ_BO2NfMO9R/view?usp=sharing',
+  },
+];
+
 export interface ExperienceItem {
   num: string;
   org: string;

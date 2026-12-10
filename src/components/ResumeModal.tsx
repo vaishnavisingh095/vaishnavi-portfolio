@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { EXPERIENCES, PROFILE, PROJECTS, SKILL_GROUPS } from '../data/portfolio';
+import { CERTIFICATIONS, EXPERIENCES, PROFILE, PROJECTS, SKILL_GROUPS } from '../data/portfolio';
 
 interface ResumeModalProps {
   open: boolean;
@@ -97,6 +97,26 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                     {exp.org} — {exp.role}
                   </strong>{' '}
                   ({exp.period}): {exp.highlights[0]}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="cs-section">
+            <h3>Certifications</h3>
+            <ul>
+              {CERTIFICATIONS.map((cert) => (
+                <li key={cert.name}>
+                  <strong>{cert.name}</strong> — {cert.issuer}
+                  {cert.date ? ` (${cert.date})` : ''} ·{' '}
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ textDecoration: 'underline' }}
+                  >
+                    View Certificate ↗
+                  </a>
                 </li>
               ))}
             </ul>
