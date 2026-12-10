@@ -25,7 +25,7 @@ export interface ProjectCaseStudy {
   githubUrl: string;
   ctaLabel: string;
   accentBg: string;
-  mockupType: 'lenden' | 'reachinbox' | 'forgeai' | 'litellm' | 'analytics';
+  mockupType: 'lenden' | 'reachinbox' | 'forgeai' | 'litellm' | 'clipy' | 'analytics';
   metrics: CaseStudyMetric[];
   meta: {
     role: string;
@@ -245,53 +245,100 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'case-litellm',
     index: '04',
-    title: 'LiteLLM (BerriAI/litellm) — PR #54948',
-    subtitle: 'Resolving A2A v1.0 protocol spec drift in a 20k+ star enterprise AI gateway',
+    title: 'LiteLLM (BerriAI/litellm) — PRs #54948 & #56681',
+    subtitle: 'A2A v1.0 protocol compliance & Anthropic /v1/messages compatibility in a 20k+ star AI gateway',
     category: 'Open Source · Protocol Engineering · Python',
     stack: ['Python', 'Pydantic', 'Protobuf', 'Pytest', 'CI/CD'],
     sectionHeadline: 'Production open source, at 20k+',
     sectionEmphasis: 'stars.',
     speechBubble:
-      'Enterprise AI gateway proxying 100+ LLMs. Fixed A2A v1.0 spec drift with zero breaking changes.',
+      'Enterprise AI gateway proxying 100+ LLMs. Fixed A2A v1.0 spec drift and non-native Anthropic tool blocks.',
     summary:
-      'Contributed to an enterprise AI gateway proxying 100+ LLMs used by thousands of production microservices. Authored PR #54948 resolving Agent-to-Agent (A2A) v1.0 protocol specification drift.',
+      'Contributed to an enterprise AI gateway proxying 100+ LLMs used by thousands of production microservices. Authored PR #54948 (A2A v1.0 securitySchemes compliance) and PR #56681 (opt-in Claude Code tool-block flattening for non-native Anthropic /v1/messages backends).',
     liveUrl: 'https://github.com/BerriAI/litellm/pull/54948',
     githubUrl: 'https://github.com/vaishnavisingh095/litellm',
     ctaLabel: 'Explore PR #54948',
     accentBg: '#192F45',
     mockupType: 'litellm',
     metrics: [
-      { value: 'PR #54948', label: 'Authored in BerriAI/litellm' },
+      { value: '2 PRs', label: 'PR #54948 & PR #56681 in BerriAI/litellm' },
       { value: '20k+ ★', label: 'Enterprise AI gateway repository' },
-      { value: 'v1.0 ↔ v0.3', label: 'Bidirectional schema compatibility' },
-      { value: 'Multi-OS CI', label: 'Full regression suite passing' },
+      { value: 'v1.0 ↔ v0.3', label: 'Bidirectional A2A schema compatibility' },
+      { value: 'Pytest CI', label: 'Unit & regression suites passing' },
     ],
     meta: {
       role: 'Open Source Contributor',
       timeline: 'BerriAI / litellm',
-      focus: 'A2A Protocol · Pydantic · Regression Testing',
+      focus: 'A2A Protocol · Anthropic Messages · Pytest',
     },
     deepDive: [
       {
         num: '01',
-        title: 'Protocol Specification Drift',
-        body: 'Identified and resolved Agent-to-Agent (A2A) v1.0 specification drift around httpAuthSecurityScheme that risked breaking downstream agent interoperability.',
+        title: 'A2A v1.0 Protocol Specification Drift (PR #54948)',
+        body: 'Identified and resolved Agent-to-Agent (A2A) v1.0 specification drift around httpAuthSecurityScheme that risked breaking downstream agent interoperability, preserving full backward compatibility with A2A v0.3 payloads.',
       },
       {
         num: '02',
-        title: 'Strict Schema Normalization',
-        body: 'Implemented strict Pydantic/Protobuf schema normalization for httpAuthSecurityScheme while preserving full backward compatibility with A2A v0.3 payloads.',
+        title: 'Anthropic /v1/messages Compatibility (PR #56681)',
+        body: 'Added opt-in per-deployment flattening of Claude Code tool blocks (tool_reference, tool_addition, tool_removal, tool_search_tool_result) for non-native Anthropic-compatible backends while keeping native Anthropic untouched.',
       },
       {
         num: '03',
-        title: 'Bidirectional Regression Suite',
-        body: 'Authored comprehensive Pytest regression suites validating bidirectional v0.3 ↔ v1.0 conversions, passing all multi-platform CI/CD pipelines.',
+        title: 'Regression Test Suites',
+        body: 'Authored comprehensive Pytest unit and regression suites validating bidirectional v0.3 ↔ v1.0 conversions and non-native vs. native Anthropic /v1/messages routing.',
+      },
+    ],
+  },
+  {
+    id: 'case-clipy',
+    index: '05',
+    title: 'Clipy (clipy-recorder/clipy) — PR #1009 (Merged)',
+    subtitle: 'Cross-language TypeScript & Rust sentence-boundary support for multilingual transcripts',
+    category: 'Open Source · TypeScript & Rust · Merged PR',
+    stack: ['TypeScript', 'Rust', 'Vitest', 'Transcript Chunking'],
+    sectionHeadline: 'Merged upstream across TS &',
+    sectionEmphasis: 'Rust.',
+    speechBubble:
+      'Merged PR #1009 into clipy-recorder/clipy — fixed multilingual transcript segmentation across TS & Rust.',
+    summary:
+      'Merged upstream PR #1009 into clipy-recorder/clipy (AI-native screen recorder), adding non-Latin sentence-ending punctuation support (Devanagari, Arabic, Urdu, Armenian, Ethiopic, Myanmar, and Khmer) across TypeScript and Rust transcript chunking.',
+    liveUrl: 'https://github.com/clipy-recorder/clipy/pull/1009',
+    githubUrl: 'https://github.com/vaishnavisingh095/clipy',
+    ctaLabel: 'View Merged PR #1009',
+    accentBg: '#1F3A3D',
+    mockupType: 'clipy',
+    metrics: [
+      { value: 'MERGED', label: 'Upstream PR #1009 in clipy-recorder/clipy' },
+      { value: '9 Scripts', label: 'Indic, Arabic, Urdu, Armenian, Ethiopic, Myanmar, Khmer' },
+      { value: 'TS + Rust', label: 'Full parity across chunking & desktop viewer' },
+      { value: '132/132', label: 'Vitest unit & regression tests passing' },
+    ],
+    meta: {
+      role: 'Open Source Contributor',
+      timeline: 'clipy-recorder / clipy · Merged',
+      focus: 'TypeScript · Rust · Unicode Segmentation',
+    },
+    deepDive: [
+      {
+        num: '01',
+        title: 'Root Cause Across TS & Rust',
+        body: 'Transcript chunking in @clipy/transcribe, desktop transcriptLines.ts, and the Rust clipy-local-stt crate only matched Latin and CJK sentence endings, causing non-Latin transcripts to merge across sentences.',
+      },
+      {
+        num: '02',
+        title: 'Cross-Language Parity Fix',
+        body: 'Extended SENTENCE_END in TypeScript and SENTENCE_ENDS ([char; 16]) in Rust with 9 non-Latin Unicode sentence-ending marks, keeping desktop and CLI segmentation identical.',
+      },
+      {
+        num: '03',
+        title: 'Regression Coverage',
+        body: 'Added parameterized regression tests across chunking.test.ts (114/114 passing), transcriptLines.test.ts (18/18 passing), and chunking.rs.',
       },
     ],
   },
   {
     id: 'case-razorpay',
-    index: '05',
+    index: '06',
     title: 'Razorpay Payment Gateway Pricing Strategy',
     subtitle: 'SQL hypothesis testing, Kaplan-Meier survival, DiD elasticity, 15-scenario modeling & CUPED A/B testing',
     category: 'Product Analytics · Econometrics · Experimentation',
@@ -353,19 +400,31 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     num: '02',
+    org: 'Clipy (clipy-recorder/clipy)',
+    role: 'Open Source Contributor · PR #1009 (Merged)',
+    period: 'Merged Dec 2026',
+    location: 'Remote',
+    highlights: [
+      'Merged PR #1009 adding non-Latin sentence-ending punctuation support across TypeScript (@clipy/transcribe, desktop viewer) and Rust (clipy-local-stt).',
+      'Added parameterized regression tests across chunking.test.ts (114/114), transcriptLines.test.ts (18/18), and chunking.rs.',
+    ],
+    tags: ['TypeScript', 'Rust', 'Vitest', 'Open Source'],
+  },
+  {
+    num: '03',
     org: 'LiteLLM (BerriAI/litellm)',
-    role: 'Open Source Contributor · PR #54948',
+    role: 'Open Source Contributor · PRs #54948 & #56681',
     period: '20k+ Stars',
     location: 'Remote',
     highlights: [
       'Contributed to an enterprise AI gateway proxying 100+ LLMs used by thousands of production microservices.',
-      'Authored PR (#54948) resolving Agent-to-Agent (A2A) v1.0 protocol specification drift by implementing strict schema normalization for httpAuthSecurityScheme while preserving v0.3 backward compatibility.',
-      'Authored comprehensive regression test suites across bidirectional version conversions, passing multi-platform CI pipelines.',
+      'Authored PR #54948 resolving A2A v1.0 protocol specification drift for httpAuthSecurityScheme with v0.3 backward compatibility, and PR #56681 for non-native Anthropic /v1/messages tool-block flattening.',
+      'Authored comprehensive Pytest regression suites validating bidirectional conversions and routing behavior.',
     ],
     tags: ['Python', 'Pydantic', 'Protobuf', 'Pytest', 'CI/CD'],
   },
   {
-    num: '03',
+    num: '04',
     org: 'Newton School Coding Club (NSCC), SRMIST',
     role: 'Technical Team Member',
     period: 'Oct 2024 – Jul 2025',
@@ -377,7 +436,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     tags: ['Leadership', 'Workshops', 'DSA Mentorship'],
   },
   {
-    num: '04',
+    num: '05',
     org: 'SRM Institute of Science and Technology',
     role: 'B.Tech CSE (Cyber Security) · CGPA 8.28/10',
     period: '2023 – 2027',

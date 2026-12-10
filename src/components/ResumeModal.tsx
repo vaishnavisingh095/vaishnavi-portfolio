@@ -60,7 +60,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               B.Tech CSE student at SRMIST graduating in 2027 with hands-on experience in backend
               engineering, distributed message queues, REST APIs, and database architecture using
               TypeScript and Python. Proven open-source contributor to premier production frameworks
-              (LiteLLM) with a track record in building fault-tolerant services, test automation,
+              (LiteLLM, Clipy) with a track record in building fault-tolerant services, test automation,
               and applied AI systems.
             </p>
           </div>

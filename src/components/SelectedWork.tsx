@@ -27,10 +27,16 @@ function ProjectMockup({ project }: { project: ProjectCaseStudy }) {
       '✓ critic-optimizer refined prompt v3',
     ],
     litellm: [
-      'BerriAI/litellm · PR #54948 [20k+ ★]',
+      'BerriAI/litellm · PRs #54948 & #56681',
       '→ normalize(httpAuthSecurityScheme)',
-      '→ A2A v1.0 ↔ v0.3 bidirectional compat',
-      '✓ Multi-OS Pytest CI pipeline green',
+      '→ flattenClaudeCodeToolBlocks(nonNative)',
+      '✓ Pytest regression suites passing',
+    ],
+    clipy: [
+      'clipy-recorder/clipy · PR #1009 [MERGED]',
+      '→ SENTENCE_END += [। ॥ ؟ ۔ ։ ። ፧ ။ ។]',
+      '→ TS (@clipy/transcribe) ↔ Rust parity',
+      '✓ 132/132 Vitest tests passing',
     ],
     analytics: [
       'Razorpay Pricing Strategy · 213,958 txns',
