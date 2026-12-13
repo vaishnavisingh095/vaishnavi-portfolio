@@ -44,7 +44,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             {PROFILE.degree} · {PROFILE.university} ({PROFILE.gradYear}) · CGPA: {PROFILE.cgpa}
           </p>
           <p style={{ color: 'var(--navy)', fontSize: 14, fontWeight: 600 }}>
-            {PROFILE.phone} · {PROFILE.email} ·{' '}
+            {PROFILE.email} ·{' '}
             <a href={PROFILE.github} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>
               GitHub
             </a>{' '}
