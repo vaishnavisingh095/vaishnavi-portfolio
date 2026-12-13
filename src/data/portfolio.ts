@@ -96,7 +96,6 @@ export const PROFILE = {
   eyebrow: 'Vaishnavi Singh · Backend, Data & Applied AI',
   heroWords: ['trust.', 'act on.', 'scale with.'],
   email: 'vaishnavisingh7989@gmail.com',
-  phone: '+91 9335953934',
   github: 'https://github.com/vaishnavisingh095',
   linkedin: 'https://www.linkedin.com/in/vaishnavisingh0/',
   location: 'Chennai, India',
@@ -367,7 +366,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     sectionHeadline: 'Pricing strategy backed by causal',
     sectionEmphasis: 'evidence.',
     speechBubble:
-      'Should Razorpay match Cashfree’s 0% promo? I modeled 213,958 transactions across 15 scenarios and a CUPED RCT to prove why 1.00% wins.',
+      'Should Razorpay match Cashfree’s 0% promo? I modeled 213,958 transactions across 15 scenarios and a CUPED RCT to show how I'd test a 1.00% rate.',
     summary:
       'End-to-end Product Analytics pricing strategy case study across 3,000 merchants and 213,958 transactions: SQL hypothesis testing (H1–H5), Kaplan-Meier survival curves, Difference-in-Differences elasticity, 15-scenario modeling (₹68.12 Cr GTV baseline), and a stratified CUPED A/B test.',
     liveUrl: 'https://github.com/vaishnavisingh095/Razorpay-Pricing-Strategy-Case-Study/blob/main/reports/Executive_Pricing_Report.pdf',
